@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Глагольное словообразование: RE-, EN-, -IZE, -IFY, -EN, -ATE</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+    min-height: 100vh; padding: 30px 15px; color: #2d3436;
+  }
+  .container { max-width: 950px; margin: 0 auto; }
+  h1 { text-align: center; color: #fff; font-size: 2em; margin-bottom: 10px; text-shadow: 0 2px 8px rgba(0,0,0,0.25); }
+  .subtitle { text-align: center; color: #e8fff8; margin-bottom: 25px; font-size: 1.05em; }
+  .tabs { display: flex; justify-content: center; gap: 6px; margin-bottom: 25px; flex-wrap: wrap; }
+  .tab {
+    padding: 11px 18px; border: none; border-radius: 12px 12px 0 0;
+    font-size: 0.95em; font-weight: 700; cursor: pointer; transition: all 0.2s;
+    font-family: inherit; background: rgba(255,255,255,0.35); color: #fff;
+    border-bottom: 4px solid transparent;
+  }
+  .tab:hover { background: rgba(255,255,255,0.55); }
+  .tab.active { background: #fff; color: #0b7a5e; border-bottom: 4px solid #ffd966; box-shadow: 0 -4px 15px rgba(0,0,0,0.15); }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .card { background: #fff; border-radius: 18px; padding: 30px; margin-bottom: 30px; box-shadow: 0 10px 40px rgba(0,0,0,0.2); }
+  .card h2 { color: #0b7a5e; margin-bottom: 20px; font-size: 1.45em; border-bottom: 3px solid #11998e; padding-bottom: 10px; }
+  .instruction { background: #e8fff8; border-left: 4px solid #11998e; padding: 12px 16px; border-radius: 8px; margin-bottom: 20px; font-size: 0.95em; color: #444; }
+  .instruction b { color: #0b7a5e; }
+  .word-row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 10px; margin-bottom: 8px; background: #fafafa; transition: background 0.2s; flex-wrap: wrap; }
+  .word-row:hover { background: #e8fff8; }
+  .verb { font-weight: 600; color: #2d3436; min-width: 160px; font-size: 1.05em; }
+  .arrow { color: #11998e; font-size: 1.2em; }
+  .answer-input { flex: 1; min-width: 160px; padding: 9px 14px; border: 2px solid #d0d0e0; border-radius: 8px; font-size: 1em; transition: all 0.2s; outline: none; }
+  .answer-input:focus { border-color: #11998e; box-shadow: 0 0 0 3px rgba(17,153,142,0.2); }
+  .answer-input.correct { border-color: #27ae60; background: #eafaf0; }
+  .answer-input.wrong { border-color: #e74c3c; background: #fdeaea; }
+  .feedback { font-size: 1.1em; min-width: 24px; text-align: center; }
+  .feedback.ok { color: #27ae60; }
+  .feedback.no { color: #e74c3c; }
+  .sentence-row { padding: 14px; border-radius: 10px; margin-bottom: 10px; background: #fafafa; line-height: 1.9; font-size: 1.05em; }
+  .sentence-row.correct-row { background: #eafaf0; }
+  .sentence-row.wrong-row { background: #fdeaea; }
+  .blank-input { border: none; border-bottom: 2px solid #11998e; background: transparent; padding: 2px 6px; font-size: 1em; width: 170px; text-align: center; outline: none; transition: all 0.2s; color: #2d3436; font-family: inherit; }
+  .blank-input:focus { border-bottom-color: #0b7a5e; background: #e8fff8; }
+  .blank-input.correct { border-bottom-color: #27ae60; background: #eafaf0; color: #27ae60; font-weight: 600; }
+  .blank-input.wrong { border-bottom-color: #e74c3c; background: #fdeaea; color: #e74c3c; }
+  .hint { color: #999; font-size: 0.85em; margin-left: 6px; }
+  .tense-tag { display: inline-block; font-size: 0.65em; font-weight: 700; padding: 2px 7px; border-radius: 5px; margin-left: 6px; vertical-align: middle; background: #e3f2fd; color: #1565c0; border: 1px solid #90caf9; text-transform: uppercase; letter-spacing: 0.3px; }
+  .btn { padding: 12px 28px; border: none; border-radius: 10px; font-size: 1.05em; font-weight: 600; cursor: pointer; transition: all 0.2s; margin: 5px; font-family: inherit; }
+  .btn-check { background: linear-gradient(135deg, #11998e, #38ef7d); color: #fff; box-shadow: 0 4px 15px rgba(17,153,142,0.4); }
+  .btn-check:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(17,153,142,0.5); }
+  .btn-reset { background: #e0e0e8; color: #444; }
+  .btn-reset:hover { background: #d0d0d8; }
+  .btn-bar { text-align: center; margin-top: 20px; }
+  .score { text-align: center; font-size: 1.2em; font-weight: 700; margin-top: 15px; padding: 12px; border-radius: 10px; background: #e8fff8; color: #0b7a5e; display: none; }
+  .score.show { display: block; }
+  .score.perfect { background: #eafaf0; color: #27ae60; }
+  .score.middle { background: #fff8e1; color: #f39c12; }
+  .score.bad { background: #fdeaea; color: #e74c3c; }
+  .ex2-hint-bar { text-align: center; color: #666; font-size: 0.9em; margin-bottom: 15px; font-style: italic; }
+  .tense-legend { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 18px; font-size: 0.8em; }
+  .tense-legend span { padding: 3px 9px; border-radius: 6px; background: #e3f2fd; color: #1565c0; border: 1px solid #90caf9; font-weight: 600; }
+  @media (max-width: 600px) {
+    .verb { min-width: 120px; } h1 { font-size: 1.3em; } .card { padding: 20px; }
+    .tab { padding: 8px 11px; font-size: 0.8em; } .blank-input { width: 130px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Глагольное словообразование</h1>
+  <p class="subtitle">RE- · EN- · -IZE · -IFY · -EN · -ATE</p>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('re', this)">RE-</button>
+    <button class="tab" onclick="showTab('en', this)">EN-</button>
+    <button class="tab" onclick="showTab('ize', this)">-IZE</button>
+    <button class="tab" onclick="showTab('ify', this)">-IFY</button>
+    <button class="tab" onclick="showTab('en2', this)">-EN</button>
+    <button class="tab" onclick="showTab('ate', this)">-ATE</button>
+  </div>
+
+  <!-- RE- -->
+  <div class="tab-panel active" id="panel-re">
+    <div class="card">
+      <h2>Упражнение 1. Образуйте глагол с RE-</h2>
+      <div class="instruction">Добавьте префикс <b>re-</b> к глаголу. Значение: <b>повторить действие</b> или <b>вернуть в исходное состояние</b>. Вводите глагол в начальной форме (V1).</div>
+      <div id="ex1-re-list"></div>
+      <div class="btn-bar"><button class="btn btn-check" onclick="checkEx1('re')">Проверить</button><button class="btn btn-reset" onclick="resetEx1('re')">Сбросить</button></div>
+      <div class="score" id="score1-re"></div>
+    </div>
+    <div class="card">
+      <h2>Упражнение 2. Вставьте только глагол в нужной форме</h2>
+      <div class="instruction">Вспомогательный глагол и маркер времени <b>уже стоят в предложении</b>. Впишите <b>только смысловой глагол с re-</b> в нужной форме (V1, V2, V3, Ving). Подсказка в скобках — исходный глагол.</div>
+      <div class="tense-legend"><span>am/is/are + V3/ed</span><span>was/were + V3/ed</span><span>am/is/are + Ving</span><span>was/were + Ving</span><span>have/has/had + V3/ed</span><span>have/has/had been + Ving</span><span>don't/doesn't/didn't + V1</span><span>Do/Does/Did + V1?</span></div>
+      <div class="ex2-hint-bar">Пример: She was ___ (write) a letter. → <b>rewriting</b></div>
+      <div id="ex2-re-list"></div>
+      <div class="btn-bar"><button class="btn btn-check" onclick="checkEx2('re')">Проверить</button><button class="btn btn-reset" onclick="resetEx2('re')">Сбросить</button></div>
+      <div class="score" id="score2-re"></div>
+    </div>
+  </div>
+
+  <!-- EN- -->
+  <div class="tab-panel" id="panel-en">
+    <div class="card">
+      <h2>Упражнение 1. Образуйте глагол с EN-</h2>
+      <div class="instruction">Добавьте префикс <b>en-</b> к существительному или прилагательному. Значение: <b>сделать таким</b> или <b>включить в список / занести куда-либо</b>. Вводите глагол в начальной форме (V1).</div>
+      <div id="ex1-en-list"></div>
+      <div class="btn-bar"><button class="btn btn-check" onclick="checkEx1('en')">Проверить</button><button class="btn btn-reset" onclick="resetEx1('en')">Сбросить</button></div>
+      <div class="score" id="score1-en"></div>
+    </div>
+    <div class="card">
+      <h2>Упражнение 2. Вставьте только глагол в нужной форме</h2>
+      <div class="instruction">Вспомогательный глагол и маркер времени <b>уже стоят в предложении</b>. Впишите <b>только смысловой глагол с en-</b> в нужной форме.</div>
+      <div class="tense-legend"><span>am/is/are + V3/ed</span><span>was/were + V3/ed</span><span>am/is/are + Ving</span><span>was/were + Ving</span><span>have/has/had + V3/ed</span><span>have/has/had been + Ving</span><span>don't/doesn't/didn't + V1</span><span>Do/Does/Did + V1?</span></div>
+      <div class="ex2-hint-bar">Пример: She is ___ (large) the photo now. → <b>enlarging</b></div>
+      <div id="ex2-en-list"></div>
+      <div class="btn-bar"><button class="btn btn-check" onclick="checkEx2('en')">Проверить</button><button class="btn btn-reset" onclick="resetEx2('en')">Сбросить</button></div>
+      <div class="score" id="score2-en"></div>
+    </div>
+  </div>
+
+  <!-- -IZE -->
+  <div class="tab-panel" id="panel-ize">
+    <div class="card">
+      <h2>Упражнение 1. Образуйте глагол с -IZE / -ISE</h2>
+      <div class="instruction">Образуйте глагол с суффиксом <b>-ize</b> (британский вариант <b>-ise</b> тоже принимается). <b>Внимание:</b> слова <i>advise, surprise, compromise, exercise, advertise</i> — «ложные друзья», они пишутся только через <b>-ise</b>.</div>
+      <div id="ex1-ize-list"></div>
+      <div class="btn-bar"><button class="btn btn-check" onclick="checkEx1('ize')">Проверить</button><button class="btn btn-reset" onclick="resetEx1('ize')">Сбросить</button></div>
+      <div class="score" id="score1-ize"></div>
+    </div>
+    <div class="card">
+      <h2>Упражнение 2. Вставьте только глагол в нужной форме</h2>
+      <div class="instruction">Вспомогательный глагол и маркер времени <b>уже стоят в предложении</b>. Впишите <b>только смысловой глагол с -ize/-ise</b> в нужной форме.</div>
+      <div class="tense-legend"><span>am/is/are + V3/ed</span><span>was/were + V3/ed</span><span>am/is/are + Ving</span><span>was/were + Ving</span><span>have/has/had + V3/ed</span><span>have/has/had been + Ving</span><span>don't/doesn't/didn't + V1</span><span>Do/Does/Did + V1?</span></div>
+      <div class="ex2-hint-bar">Пример: She has ___ (real) her mistake. → <b>realized</b></div>
+      <div id="ex2-ize-list"></div>
+      <div class="btn-bar"><button class="btn btn-check" onclick="checkEx2('ize')">Проверить</button><button class="btn btn-reset" onclick="resetEx2('ize')">Сбросить</button></div>
+      <div class="score" id="score2-ize"></div>
+    </div>
+  </div>
+
+  <!-- -IFY -->
+  <div class="tab-panel" id="panel-ify">
+    <div class="card">
+      <h2>Упражнение 1. Образуйте глагол с -IFY</h2>
+      <div class="instruction">Образуйте глагол с суффиксом <b>-ify</b> (значение: <b>делать каким-либо</b>). Обратите внимание на изменения в корне: <i>clear → clarify</i>, <i>quality → qualify</i>.</div>
+      <div id="ex1-ify-list"></div>
+      <div class="btn-bar"><button class="btn btn-check" onclick="checkEx1('ify')">Проверить</button><button class="btn btn-reset" onclick="resetEx1('ify')">Сбросить</button></div>
+      <div class="score" id="score1-ify"></div>
+    </div>
+    <div class="card">
+      <h2>Упражнение 2. Вставьте только глагол в нужной форме</h2>
+      <div class="instruction">Вспомогательный глагол и маркер времени <b>уже стоят в предложении</b>. Впишите <b>только смысловой глагол с -ify</b> в нужной форме.</div>
+      <div class="tense-legend"><span>am/is/are + V3/ed</span><span>was/were + V3/ed</span><span>am/is/are + Ving</span><span>was/were + Ving</span><span>have/has/had + V3/ed</span><span>have/has/had been + Ving</span><span>don't/doesn't/didn't + V1</span><span>Do/Does/Did + V1?</span></div>
+      <div class="ex2-hint-bar">Пример: They have ___ (simple) the process. → <b>simplified</b></div>
+      <div id="ex2-ify-list"></div>
+      <div class="btn-bar"><button class="btn btn-check" onclick="checkEx2('ify')">Проверить</button><button class="btn btn-reset" onclick="resetEx2('ify')">Сбросить</button></div>
+      <div class="score" id="score2-ify"></div>
+    </div>
+  </div>
+
+  <!-- -EN -->
+  <div class="tab-panel" id="panel-en2">
+    <div class="card">
+      <h2>Упражнение 1. Образуйте глагол с -EN</h2>
+      <div class="instruction">Образуйте глагол с суффиксом <b>-en</b>. Значение: <b>сделать</b> (усилить качество) или <b>стать</b> (приобрести качество). Вводите глагол в начальной форме (V1).</div>
+      <div id="ex1-en2-list"></div>
+      <div class="btn-bar"><button class="btn btn-check" onclick="checkEx1('en2')">Проверить</button><button class="btn btn-reset" onclick="resetEx1('en2')">Сбросить</button></div>
+      <div class="score" id="score1-en2"></div>
+    </div>
+    <div class="card">
+      <h2>Упражнение 2. Вставьте только глагол в нужной форме</h2>
+      <div class="instruction">Вспомогательный глагол и маркер времени <b>уже стоят в предложении</b>. Впишите <b>только смысловой глагол с -en</b> в нужной форме.</div>
+      <div class="tense-legend"><span>am/is/are + V3/ed</span><span>was/were + V3/ed</span><span>am/is/are + Ving</span><span>was/were + Ving</span><span>have/has/had + V3/ed</span><span>have/has/had been + Ving</span><span>don't/doesn't/didn't + V1</span><span>Do/Does/Did + V1?</span></div>
+      <div class="ex2-hint-bar">Пример: The sky was ___ (dark) at sunset. → <b>darkening</b></div>
+      <div id="ex2-en2-list"></div>
+      <div class="btn-bar"><button class="btn btn-check" onclick="checkEx2('en2')">Проверить</button><button class="btn btn-reset" onclick="resetEx2('en2')">Сбросить</button></div>
+      <div class="score" id="score2-en2"></div>
+    </div>
+  </div>
+
+  <!-- -ATE -->
+  <div class="tab-panel" id="panel-ate">
+    <div class="card">
+      <h2>Упражнение 1. Образуйте глагол с -ATE</h2>
+      <div class="instruction">Образуйте глагол с суффиксом <b>-ate</b> (значение: <b>делать, приводить в действие</b>). Вводите глагол в начальной форме (V1).</div>
+      <div id="ex1-ate-list"></div>
+      <div class="btn-bar"><button class="btn btn-check" onclick="checkEx1('ate')">Проверить</button><button class="btn btn-reset" onclick="resetEx1('ate')">Сбросить</button></div>
+      <div class="score" id="score1-ate"></div>
+    </div>
+    <div class="card">
+      <h2>Упражнение 2. Вставьте только глагол в нужной форме</h2>
+      <div class="instruction">Вспомогательный глагол и маркер времени <b>уже стоят в предложении</b>. Впишите <b>только смысловой глагол с -ate</b> в нужной форме.</div>
+      <div class="tense-legend"><span>am/is/are + V3/ed</span><span>was/were + V3/ed</span><span>am/is/are + Ving</span><span>was/were + Ving</span><span>have/has/had + V3/ed</span><span>have/has/had been + Ving</span><span>don't/doesn't/didn't + V1</span><span>Do/Does/Did + V1?</span></div>
+      <div class="ex2-hint-bar">Пример: The system was ___ (active) by the admin. → <b>activated</b></div>
+      <div id="ex2-ate-list"></div>
+      <div class="btn-bar"><button class="btn btn-check" onclick="checkEx2('ate')">Проверить</button><button class="btn btn-reset" onclick="resetEx2('ate')">Сбросить</button></div>
+      <div class="score" id="score2-ate"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const data = {
+  re: {
+    ex1: [
+      { base: "do", answer: "redo" },
+      { base: "write", answer: "rewrite" },
+      { base: "read", answer: "reread" },
+      { base: "build", answer: "rebuild" },
+      { base: "play", answer: "replay" },
+      { base: "turn", answer: "return" },
+      { base: "place", answer: "replace" },
+      { base: "act", answer: "react" },
+      { base: "reply", answer: "reply" },
+      { base: "ward", answer: "reward" }
+    ],
+    ex2: [
+      { before: "I had to", after: "my homework because it was full of mistakes.", hint: "do", answer: "redo", tense: "V1 (had to)" },
+      { before: "She had", after: "the story before going to bed.", hint: "read", answer: "reread", tense: "Past Perfect" },
+      { before: "The old bridge was", after: "last year.", hint: "build", answer: "rebuilt", tense: "Past Simple Passive" },
+      { before: "He has", after: "the game twice on his phone.", hint: "play", answer: "replayed", tense: "Present Perfect" },
+      { before: "Please", after: "the book on the shelf.", hint: "place", answer: "replace", tense: "V1 (imperative)" },
+      { before: "How did she", after: "to the news?", hint: "act", answer: "react", tense: "Past Simple Q" },
+      { before: "They are", after: "the whole building at the moment.", hint: "build", answer: "rebuilding", tense: "Present Continuous" },
+      { before: "I was", after: "my essay when the teacher came in.", hint: "write", answer: "rewriting", tense: "Past Continuous" },
+      { before: "She had been", after: "her keys for an hour before she found them.", hint: "place", answer: "replacing", tense: "Past Perfect Continuous" },
+      { before: "He will", after: "home tomorrow.", hint: "turn", answer: "return", tense: "Future Simple" },
+      { before: "The teacher hasn't", after: "the exercise yet.", hint: "do", answer: "redone", tense: "Present Perfect Neg" },
+      { before: "Did you", after: "the film yesterday?", hint: "play", answer: "replay", tense: "Past Simple Q" },
+      { before: "The parcel has been", after: "to the sender already.", hint: "turn", answer: "returned", tense: "Present Perfect Passive" },
+      { before: "They were", after: "the old house when the storm began.", hint: "build", answer: "rebuilding", tense: "Past Continuous" },
+      { before: "He has", after: "his answer three times already.", hint: "write", answer: "rewritten", tense: "Present Perfect" }
+    ]
+  },
+  en: {
+    ex1: [
+      { base: "danger (n)", answer: "endanger" },
+      { base: "large (adj)", answer: "enlarge" },
+      { base: "rich (adj)", answer: "enrich" },
+      { base: "able (adj)", answer: "enable" },
+      { base: "courage (n)", answer: "encourage" },
+      { base: "power (n)", answer: "empower" },
+      { base: "list (n)", answer: "enlist" },
+      { base: "roll (n)", answer: "enroll" },
+      { base: "title (n)", answer: "entitle" }
+    ],
+    ex2: [
+      { before: "Smoking", after: "your health.", hint: "danger", answer: "endangers", tense: "Present Simple" },
+      { before: "They have", after: "the photo and hung it on the wall.", hint: "large", answer: "enlarged", tense: "Present Perfect" },
+      { before: "Reading", after: "your vocabulary.", hint: "rich", answer: "enriches", tense: "Present Simple" },
+      { before: "This course", after: "you to find a better job.", hint: "able", answer: "enables", tense: "Present Simple" },
+      { before: "My parents always", after: "me to try new things.", hint: "courage", answer: "encourage", tense: "Present Simple" },
+      { before: "The new law", after: "women in rural areas.", hint: "power", answer: "empowers", tense: "Present Simple" },
+      { before: "He was", after: "in the army last year.", hint: "list", answer: "enlisted", tense: "Past Simple Passive" },
+      { before: "She is", after: "at the university at the moment.", hint: "roll", answer: "enrolling", tense: "Present Continuous" },
+      { before: "This ticket", after: "you to a free drink.", hint: "title", answer: "entitles", tense: "Present Simple" },
+      { before: "The government has been", after: "the programme for two years.", hint: "large", answer: "enlarging", tense: "Present Perfect Continuous" },
+      { before: "They were", after: "the list when the manager arrived.", hint: "rich", answer: "enriching", tense: "Past Continuous" },
+      { before: "The course has", after: "already.", hint: "able", answer: "enabled", tense: "Present Perfect" },
+      { before: "The teacher had", after: "the students before the exam.", hint: "courage", answer: "encouraged", tense: "Past Perfect" },
+      { before: "He was", after: "the workers when the news came.", hint: "power", answer: "empowering", tense: "Past Continuous" },
+      { before: "The new rules have been", after: "by the committee.", hint: "list", answer: "enlisted", tense: "Present Perfect Passive" },
+      { before: "Did they", after: "the poster for the event?", hint: "large", answer: "enlarge", tense: "Past Simple Q" },
+      { before: "She had been", after: "the project for a month.", hint: "roll", answer: "enrolling", tense: "Past Perfect Continuous" },
+      { before: "The law", after: "all citizens equally.", hint: "title", answer: "entitles", tense: "Present Simple" }
+    ]
+  },
+  ize: {
+    ex1: [
+      { base: "analysis", answer: "analyze" },
+      { base: "organization", answer: "organize" },
+      { base: "recognition", answer: "recognize" },
+      { base: "real", answer: "realize" },
+      { base: "authority", answer: "authorize" },
+      { base: "minimum", answer: "minimize" },
+      { base: "maximum", answer: "maximize" },
+      { base: "category", answer: "categorize" },
+      { base: "character", answer: "characterize" },
+      { base: "utility", answer: "utilize" },
+      { base: "priority", answer: "prioritize" },
+      { base: "advice", answer: "advise" },
+      { base: "surprise", answer: "surprise" },
+      { base: "compromise", answer: "compromise" },
+      { base: "exercise", answer: "exercise" },
+      { base: "advertisement", answer: "advertise" }
+    ],
+    ex2: [
+      { before: "She has", after: "her mistake at once.", hint: "real", answer: "realized", tense: "Present Perfect" },
+      { before: "We are", after: "the data at the moment.", hint: "analysis", answer: "analyzing", tense: "Present Continuous" },
+      { before: "They have", after: "the event already.", hint: "organization", answer: "organized", tense: "Present Perfect" },
+      { before: "He has", after: "his old friend in the crowd.", hint: "recognition", answer: "recognized", tense: "Present Perfect" },
+      { before: "The manager has been", after: "the expenses for two months.", hint: "minimum", answer: "minimizing", tense: "Present Perfect Continuous" },
+      { before: "The company has", after: "its profits last year.", hint: "maximum", answer: "maximized", tense: "Present Perfect" },
+      { before: "The teacher has", after: "the books by topic.", hint: "category", answer: "categorized", tense: "Present Perfect" },
+      { before: "This feature", after: "the whole system.", hint: "character", answer: "characterizes", tense: "Present Simple" },
+      { before: "They", after: "solar energy in the project.", hint: "utility", answer: "utilize", tense: "Present Simple" },
+      { before: "You should", after: "your tasks every morning.", hint: "priority", answer: "prioritize", tense: "V1 (should)" },
+      { before: "The doctor has", after: "him to rest.", hint: "advice", answer: "advised", tense: "Present Perfect" },
+      { before: "The news has", after: "everyone in the room.", hint: "surprise", answer: "surprised", tense: "Present Perfect" },
+      { before: "They had to", after: "to end the argument.", hint: "compromise", answer: "compromise", tense: "V1 (had to)" },
+      { before: "She was", after: "at the gym when I called.", hint: "exercise", answer: "exercising", tense: "Past Continuous" },
+      { before: "The company is", after: "its new product on TV now.", hint: "advertisement", answer: "advertising", tense: "Present Continuous" },
+      { before: "He had", after: "the budget before the meeting.", hint: "analysis", answer: "analyzed", tense: "Past Perfect" },
+      { before: "The committee hasn't", after: "the new rules yet.", hint: "authority", answer: "authorized", tense: "Present Perfect Neg" },
+      { before: "Did she", after: "the importance of the problem?", hint: "real", answer: "realize", tense: "Past Simple Q" },
+      { before: "The results have been", after: "by the scientists.", hint: "analysis", answer: "analyzed", tense: "Present Perfect Passive" },
+      { before: "They had been", after: "the letters for an hour before the postman came.", hint: "organization", answer: "organizing", tense: "Past Perfect Continuous" },
+      { before: "This app", after: "your time automatically.", hint: "minimum", answer: "minimizes", tense: "Present Simple" },
+      { before: "The students were", after: "the project when the bell rang.", hint: "category", answer: "categorizing", tense: "Past Continuous" }
+    ]
+  },
+  ify: {
+    ex1: [
+      { base: "pure", answer: "purify" },
+      { base: "simple", answer: "simplify" },
+      { base: "beauty", answer: "beautify" },
+      { base: "clear", answer: "clarify" },
+      { base: "intense", answer: "intensify" },
+      { base: "false", answer: "falsify" },
+      { base: "class", answer: "classify" },
+      { base: "identity", answer: "identify" },
+      { base: "glory", answer: "glorify" },
+      { base: "quality", answer: "qualify" },
+      { base: "quantity", answer: "quantify" }
+    ],
+    ex2: [
+      { before: "They have", after: "the process last year.", hint: "simple", answer: "simplified", tense: "Present Perfect" },
+      { before: "This filter", after: "the water completely.", hint: "pure", answer: "purifies", tense: "Present Simple" },
+      { before: "The city", after: "its parks every spring.", hint: "beauty", answer: "beautifies", tense: "Present Simple" },
+      { before: "Could you", after: "the rule for us?", hint: "clear", answer: "clarify", tense: "V1 (could)" },
+      { before: "The pain has", after: "after the injection.", hint: "intense", answer: "intensified", tense: "Present Perfect" },
+      { before: "He was accused of", after: "the documents.", hint: "false", answer: "falsifying", tense: "Gerund" },
+      { before: "The librarian has", after: "the books by genre.", hint: "class", answer: "classified", tense: "Present Perfect" },
+      { before: "The police are", after: "the suspect at the moment.", hint: "identity", answer: "identifying", tense: "Present Continuous" },
+      { before: "The victory has", after: "the whole team.", hint: "glory", answer: "glorified", tense: "Present Perfect" },
+      { before: "She has", after: "as a doctor in 2019.", hint: "quality", answer: "qualified", tense: "Present Perfect" },
+      { before: "The scientists have been", after: "the results for a week.", hint: "quantity", answer: "quantifying", tense: "Present Perfect Continuous" },
+      { before: "The government has", after: "the security measures.", hint: "intense", answer: "intensified", tense: "Present Perfect" },
+      { before: "The teacher had", after: "the task before the lesson.", hint: "simple", answer: "simplified", tense: "Past Perfect" },
+      { before: "The company has been", after: "its brand for years.", hint: "glory", answer: "glorifying", tense: "Present Perfect Continuous" },
+      { before: "The water is", after: "by this machine.", hint: "pure", answer: "purified", tense: "Present Simple Passive" },
+      { before: "Did they", after: "the samples correctly?", hint: "class", answer: "classify", tense: "Past Simple Q" },
+      { before: "The results have been", after: "by the team already.", hint: "quantity", answer: "quantified", tense: "Present Perfect Passive" },
+      { before: "She was", after: "the situation when the manager called.", hint: "clear", answer: "clarifying", tense: "Past Continuous" },
+      { before: "They had been", after: "the test for two hours before the bell rang.", hint: "simple", answer: "simplifying", tense: "Past Perfect Continuous" },
+      { before: "The app", after: "your photos automatically.", hint: "beauty", answer: "beautifies", tense: "Present Simple" }
+    ]
+  },
+  en2: {
+    ex1: [
+      { base: "wide", answer: "widen" },
+      { base: "sharp", answer: "sharpen" },
+      { base: "soft", answer: "soften" },
+      { base: "weak", answer: "weaken" },
+      { base: "height", answer: "heighten" },
+      { base: "strength", answer: "strengthen" },
+      { base: "dark", answer: "darken" },
+      { base: "red", answer: "redden" },
+      { base: "hard", answer: "harden" },
+      { base: "sad", answer: "sadden" }
+    ],
+    ex2: [
+      { before: "They plan to", after: "the road next year.", hint: "wide", answer: "widen", tense: "V1 (plan to)" },
+      { before: "The sky began to", after: "at sunset.", hint: "dark", answer: "darken", tense: "V1 (began to)" },
+      { before: "Please", after: "the pencil for me.", hint: "sharp", answer: "sharpen", tense: "V1 (imperative)" },
+      { before: "The old man had", after: "his grip on the rope.", hint: "weak", answer: "weakened", tense: "Past Perfect" },
+      { before: "The news has", after: "her face.", hint: "red", answer: "reddened", tense: "Present Perfect" },
+      { before: "This cream", after: "the skin.", hint: "soft", answer: "softens", tense: "Present Simple" },
+      { before: "The team has", after: "its defence before the match.", hint: "strength", answer: "strengthened", tense: "Present Perfect" },
+      { before: "The tension had", after: "as the day went on.", hint: "height", answer: "heightened", tense: "Past Perfect" },
+      { before: "The chocolate", after: "in the fridge.", hint: "hard", answer: "hardens", tense: "Present Simple" },
+      { before: "Her story has", after: "everyone in the room.", hint: "sad", answer: "saddened", tense: "Present Perfect" },
+      { before: "They are", after: "the road at the moment.", hint: "wide", answer: "widening", tense: "Present Continuous" },
+      { before: "The sky had been", after: "for an hour before the storm began.", hint: "dark", answer: "darkening", tense: "Past Perfect Continuous" },
+      { before: "The company has", after: "its position in the market.", hint: "strength", answer: "strengthened", tense: "Present Perfect" },
+      { before: "The noise has", after: "when the plane flew over.", hint: "intense", answer: "intensified", tense: "Present Perfect" },
+      { before: "She had", after: "her voice during the argument.", hint: "height", answer: "heightened", tense: "Past Perfect" },
+      { before: "The metal", after: "quickly in the cold.", hint: "hard", answer: "hardens", tense: "Present Simple" },
+      { before: "The manager has been", after: "the team's confidence.", hint: "strength", answer: "strengthening", tense: "Present Perfect Continuous" },
+      { before: "Did the news", after: "you?", hint: "sad", answer: "sadden", tense: "Past Simple Q" },
+      { before: "The road is being", after: "by the workers.", hint: "wide", answer: "widened", tense: "Present Continuous Passive" },
+      { before: "The rules have been", after: "by the committee already.", hint: "soft", answer: "softened", tense: "Present Perfect Passive" }
+    ]
+  },
+  ate: {
+    ex1: [
+      { base: "active", answer: "activate" },
+      { base: "origin", answer: "originate" },
+      { base: "valid", answer: "validate" },
+      { base: "regular", answer: "regulate" }
+    ],
+    ex2: [
+      { before: "Please", after: "your account first.", hint: "active", answer: "activate", tense: "V1 (imperative)" },
+      { before: "The river", after: "in the mountains.", hint: "origin", answer: "originates", tense: "Present Simple" },
+      { before: "The manager has", after: "the contract yesterday.", hint: "valid", answer: "validated", tense: "Present Perfect" },
+      { before: "The government", after: "the industry carefully.", hint: "regular", answer: "regulates", tense: "Present Simple" },
+      { before: "The system was", after: "by the admin.", hint: "active", answer: "activated", tense: "Past Simple Passive" },
+      { before: "They are", after: "the new rules at the moment.", hint: "valid", answer: "validating", tense: "Present Continuous" },
+      { before: "The company has been", after: "its services for years.", hint: "regular", answer: "regulating", tense: "Present Perfect Continuous" },
+      { before: "The idea has", after: "in the 19th century.", hint: "origin", answer: "originated", tense: "Present Perfect" },
+      { before: "She had", after: "the alarm before leaving.", hint: "active", answer: "activated", tense: "Past Perfect" },
+      { before: "The law was", after: "by the parliament last year.", hint: "valid", answer: "validated", tense: "Past Simple Passive" },
+      { before: "The agency was", after: "the market when the crisis began.", hint: "regular", answer: "regulating", tense: "Past Continuous" },
+      { before: "Do they", after: "the system every month?", hint: "active", answer: "activate", tense: "Present Simple Q" },
+      { before: "The documents have been", after: "by the lawyer already.", hint: "valid", answer: "validated", tense: "Present Perfect Passive" },
+      { before: "The custom", after: "in this region.", hint: "origin", answer: "originates", tense: "Present Simple" },
+      { before: "They had been", after: "the process for an hour before the manager came.", hint: "regular", answer: "regulating", tense: "Past Perfect Continuous" },
+      { before: "The rules will be", after: "by the committee tomorrow.", hint: "valid", answer: "validated", tense: "Future Passive" },
+      { before: "He was", after: "the app when I called.", hint: "active", answer: "activating", tense: "Past Continuous" },
+      { before: "The company hasn't", after: "the new law yet.", hint: "regular", answer: "regulated", tense: "Present Perfect Neg" }
+    ]
+  }
+};
+
+function showTab(name, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+function normalize(s) {
+  return s.toLowerCase().trim().replace(/\s+/g, ' ').replace(/[.,!?]/g, '');
+}
+function renderAll() {
+  ['re', 'en', 'ize', 'ify', 'en2', 'ate'].forEach(suffix => {
+    const ex1List = document.getElementById(`ex1-${suffix}-list`);
+    ex1List.innerHTML = '';
+    data[suffix].ex1.forEach((item, i) => {
+      const row = document.createElement('div');
+      row.className = 'word-row';
+      row.innerHTML = `<span class="verb">${item.base}</span><span class="arrow">→</span><input class="answer-input" id="ex1-${suffix}-${i}" placeholder="V1 ..." autocomplete="off"><span class="feedback" id="ex1-${suffix}-fb-${i}"></span>`;
+      ex1List.appendChild(row);
+    });
+    const ex2List = document.getElementById(`ex2-${suffix}-list`);
+    ex2List.innerHTML = '';
+    data[suffix].ex2.forEach((item, i) => {
+      const row = document.createElement('div');
+      row.className = 'sentence-row';
+      row.id = `ex2-${suffix}-row-${i}`;
+      row.innerHTML = `${item.before} <input class="blank-input" id="ex2-${suffix}-${i}" placeholder="глагол..." autocomplete="off"> <span class="hint">(${item.hint})</span> <span class="tense-tag">${item.tense}</span> ${item.after}`;
+      ex2List.appendChild(row);
+    });
+  });
+}
+function checkEx1(suffix) {
+  let correct = 0;
+  const items = data[suffix].ex1;
+  items.forEach((item, i) => {
+    const input = document.getElementById(`ex1-${suffix}-${i}`);
+    const fb = document.getElementById(`ex1-${suffix}-fb-${i}`);
+    const val = normalize(input.value);
+    const ans = normalize(item.answer);
+    let ok = (val === ans);
+    if (!ok && suffix === 'ize') {
+      ok = (val === ans.replace(/ize$/, 'ise'));
+    }
+    if (ok) { input.classList.add('correct'); input.classList.remove('wrong'); fb.textContent = '✓'; fb.className = 'feedback ok'; correct++; }
+    else { input.classList.add('wrong'); input.classList.remove('correct'); fb.textContent = '✗'; fb.className = 'feedback no'; }
+  });
+  const score = document.getElementById(`score1-${suffix}`);
+  score.classList.add('show');
+  score.textContent = `Результат: ${correct} / ${items.length}`;
+  if (correct === items.length) score.className = 'score show perfect';
+  else if (correct >= items.length * 0.6) score.className = 'score show middle';
+  else score.className = 'score show bad';
+}
+function checkEx2(suffix) {
+  let correct = 0;
+  const items = data[suffix].ex2;
+  items.forEach((item, i) => {
+    const input = document.getElementById(`ex2-${suffix}-${i}`);
+    const row = document.getElementById(`ex2-${suffix}-row-${i}`);
+    const val = normalize(input.value);
+    const ans = normalize(item.answer);
+    let ok = (val === ans);
+    if (!ok && suffix === 'ize') {
+      const ansIse = ans.replace(/ize/g, 'ise').replace(/ized/g, 'ised').replace(/izing/g, 'ising');
+      ok = (val === ansIse);
+    }
+    if (ok) { input.classList.add('correct'); input.classList.remove('wrong'); row.classList.add('correct-row'); row.classList.remove('wrong-row'); correct++; }
+    else { input.classList.add('wrong'); input.classList.remove('correct'); row.classList.add('wrong-row'); row.classList.remove('correct-row'); }
+  });
+  const score = document.getElementById(`score2-${suffix}`);
+  score.classList.add('show');
+  score.textContent = `Результат: ${correct} / ${items.length}`;
+  if (correct === items.length) score.className = 'score show perfect';
+  else if (correct >= items.length * 0.6) score.className = 'score show middle';
+  else score.className = 'score show bad';
+}
+function resetEx1(suffix) {
+  data[suffix].ex1.forEach((item, i) => {
+    const input = document.getElementById(`ex1-${suffix}-${i}`);
+    const fb = document.getElementById(`ex1-${suffix}-fb-${i}`);
+    input.value = ''; input.classList.remove('correct', 'wrong'); fb.textContent = ''; fb.className = 'feedback';
+  });
+  document.getElementById(`score1-${suffix}`).classList.remove('show');
+}
+function resetEx2(suffix) {
+  data[suffix].ex2.forEach((item, i) => {
+    const input = document.getElementById(`ex2-${suffix}-${i}`);
+    const row = document.getElementById(`ex2-${suffix}-row-${i}`);
+    input.value = ''; input.classList.remove('correct', 'wrong'); row.classList.remove('correct-row', 'wrong-row');
+  });
+  document.getElementById(`score2-${suffix}`).classList.remove('show');
+}
+renderAll();
+</script>
+</body>
+</html>
